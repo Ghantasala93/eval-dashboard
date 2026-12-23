@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Word issues</title><style>
+:root{--bg:#0e1117;--fg:#e6e9ee;--card:rgba(127,127,127,.12);--mut:#9aa3ad}
+@media(prefers-color-scheme:light){:root{--bg:#fff;--fg:#1b1f23;--mut:#5b6670}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:22px}
+.hero{padding:22px 26px;border-radius:16px;background:linear-gradient(120deg,#1f3b73,#4a2f8f 55%,#8a3b7c);color:#fff}
+.hero h1{margin:0;font-size:1.8rem}.hero p{margin:6px 0 0;opacity:.85;font-size:.9rem}
+nav{position:sticky;top:0;background:var(--bg);padding:10px 0;display:flex;gap:18px;z-index:2;border-bottom:1px solid var(--card)}
+nav a{color:var(--fg);text-decoration:none;font-weight:600}
+h2{margin:30px 0 4px;font-size:1.35rem}.sub{color:var(--mut);font-size:.85rem;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.kpi{background:var(--card);border-left:6px solid var(--c);border-radius:14px;padding:14px 16px;min-height:108px}
+.kpi .v{font-size:2rem;font-weight:700;line-height:1.1}.kpi .l{font-size:.85rem;opacity:.85}.kpi .s{font-size:.75rem;color:var(--mut)}
+.heat{border-collapse:separate;border-spacing:3px;width:100%;font-size:.85rem}.heat th{color:var(--mut);font-weight:600;text-align:center}
+.heat td{text-align:center;border-radius:4px;padding:5px;min-width:70px}.heat td.l{text-align:left;background:none}
+.wrow{display:flex;gap:10px;margin:4px 0;align-items:center}.wl{width:90px;color:var(--mut);font-size:.85rem}.wb{flex:1}
+.wb div{height:14px;border-radius:3px;font-size:.7rem;color:#fff;padding-left:4px;line-height:14px;margin:1px 0;min-width:0}.r{background:#d0524a}.f{background:#3fa66b}
+.leg{font-size:.8rem;color:var(--mut)}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px}
+.prow{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:12px;align-items:center;margin:8px 0}
+.pl span{display:block;color:var(--mut);font-size:.78rem}.pl b{background:#3fa66b;color:#fff;border-radius:99px;padding:0 8px;font-size:.7rem}
+.stack{display:flex;height:24px;border-radius:6px;overflow:hidden}.stack span{color:#fff;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.flows{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:28px}
+.flow{display:flex;flex-direction:column;align-items:center}.node{border-radius:12px;padding:9px 14px;text-align:center;max-width:420px;color:#1b1f23;border:1px solid #8a949b}
+.node small{opacity:.75}.step{background:#dbe6fb}.gate{background:#fdecc8;border-radius:30px}.user{background:#e6dcf7}.good{background:#d3f0de}
+.arrow{color:var(--mut);font-size:1.1rem;line-height:1.3}.alts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 0}
+.alt{background:var(--card);border-radius:99px;padding:2px 10px;font-size:.78rem}
+.ctl{margin:8px 0 12px}.ctl label{color:var(--mut);font-size:.85rem;margin-right:14px}.ctl select{background:var(--card);color:var(--fg);border:1px solid var(--card);border-radius:8px;padding:6px 10px;font-size:.9rem}
+.cmp{width:100%;border-collapse:collapse;font-size:.88rem}.cmp th,.cmp td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--card)}.v-i{color:#3fa66b;font-weight:700}.v-r{color:#d0524a;font-weight:700}.v-t{color:var(--mut);font-weight:700}
+.warn{background:rgba(224,160,48,.15);border-left:5px solid #e0a030;border-radius:8px;padding:9px 12px;margin:8px 0;font-size:.88rem}
+
+.stage-pick{font:inherit;color:inherit;text-align:left;cursor:pointer;border:0;width:100%}.stage-count{font:inherit;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer}.stage-pick:focus-visible,.stage-count:focus-visible{outline:2px solid #4c78c9}.workshop-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+.workshop-group{padding:12px 15px;background:var(--card);border-radius:10px}
+.workshop-group summary{cursor:pointer;font-size:1.05rem}
+.workshop-group summary strong{margin-right:4px}
+.workshop-group p{color:var(--mut);font-size:.88rem}
+.workshop-group li{margin:.35rem 0}
+footer{margin:40px 0 20px;color:var(--mut);font-size:.8rem}
+.flow2{max-width:640px;margin:0 auto}.flow2 .node{text-align:left;max-width:none}.darrow b{margin-left:5px}.row2{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;align-items:center}
+.mcol{display:flex;justify-content:center}.scol{display:flex;align-items:center;gap:8px}
+.node{border-radius:12px;padding:10px 14px;color:#1b1f23;border:1px solid #8a949b;font-size:.92rem;line-height:1.35;display:flex;gap:10px;align-items:flex-start;width:100%}
+.node small{opacity:.75}.node.gate{background:#fdecc8;border-radius:26px}.node.step{background:#dbe6fb}.node.user{background:#e6dcf7}.node.good{background:#d3f0de}.node.dead{background:#e3e6e8;font-size:.85rem;border-style:dashed}
+.num{flex:none;width:22px;height:22px;border-radius:50%;background:#1b1f23;color:#fff;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.tag{display:inline-block;margin-left:8px;border-radius:99px;padding:0 8px;font-size:.68rem;font-weight:700;color:#fff;vertical-align:middle;background:#5b6670}.t-mac{background:#4c78c9}.t-gpu{background:#8a63c7}.t-owner{background:#c46b2a}.t-team{background:#5b6670}
+.tm{font-size:.75rem;opacity:.75;margin-top:3px}
+.darrow{color:var(--mut);font-size:1.05rem;padding:2px 0}.ok{color:#3fa66b;font-weight:700}.bad{color:#d0524a;font-weight:700}
+.sarrow{flex:none;font-size:.82rem;font-weight:700;white-space:nowrap}.sarrow.ok{color:#3fa66b}.sarrow.bad{color:#d0524a}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.8rem;color:var(--mut);margin:0 0 14px}.lg{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;border:1px solid #8a949b;vertical-align:-1px}
+.lg.step{background:#dbe6fb}.lg.gate{background:#fdecc8}.lg.user{background:#e6dcf7}.lg.dead{background:#e3e6e8;border-style:dashed}.lg.good{background:#d3f0de}
+@media(max-width:560px){.row2{grid-template-columns:1fr}.scol{padding-left:24px}}
+.fnav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}.fnav a{padding:6px 12px;border-radius:16px;background:var(--card);color:var(--fg);text-decoration:none;font-size:14px}.fnav a.on{outline:2px solid #4c78c9}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}.leg .dot{margin-left:10px}</style></head><body><div class="wrap"><h1>Word: issue status</h1><div class="fnav"><a href="index.html">Overview</a><a href="excel.html">Excel</a><a href="pdf.html">PDF</a><a href="ppt.html">PowerPoint</a><a href="word.html" class="on">Word</a><a href="board.html">Board documents</a><a href="general.html">Not format-specific</a></div><div class="sub">6 open, 0 in progress, 0 verified fixed, 0 closed without a fix. Fixed by Atlas (baseline) counts as fixed: closed by the Atlas team, re-run not recorded here.</div><div class="leg"><i class="dot" style="background:#d0524a"></i>Open  <i class="dot" style="background:#d98a3d"></i>Fix in progress  <i class="dot" style="background:#3fa66b"></i>Verified fixed  <i class="dot" style="background:#8fcf9f"></i>Fixed by Atlas (baseline)  <i class="dot" style="background:#7f8c8d"></i>Closed, no fix  </div><table class="heat"><thead><tr><th>Status</th><th>Issue</th><th>Found</th><th>Fixed</th></tr></thead><tbody><tr><td><i class="dot" style="background:#d0524a"></i>Open</td><td>Text boxes are not read</td><td>2026-12-23</td><td>–</td></tr><tr><td><i class="dot" style="background:#d0524a"></i>Open</td><td>Content controls are skipped</td><td>2026-12-23</td><td>–</td></tr><tr><td><i class="dot" style="background:#d0524a"></i>Open</td><td>Headers and footers are never read</td><td>2026-12-23</td><td>–</td></tr><tr><td><i class="dot" style="background:#d0524a"></i>Open</td><td>Footnotes and endnotes are never read</td><td>2026-12-23</td><td>–</td></tr><tr><td><i class="dot" style="background:#d0524a"></i>Open</td><td>GPU index job fails on a Word-only corpus</td><td>2026-12-23</td><td>–</td></tr><tr><td><i class="dot" style="background:#d0524a"></i>Open</td><td>No image regions recorded for a Word corpus</td><td>2026-12-23</td><td>–</td></tr></tbody></table><footer>Public view: short titles and dates only. No file names, causes or links.</footer></div></body></html>
