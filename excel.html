@@ -47,4 +47,84 @@ footer{margin:40px 0 20px;color:var(--mut);font-size:.8rem}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.8rem;color:var(--mut);margin:0 0 14px}.lg{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;border:1px solid #8a949b;vertical-align:-1px}
 .lg.step{background:#dbe6fb}.lg.gate{background:#fdecc8}.lg.user{background:#e6dcf7}.lg.dead{background:#e3e6e8;border-style:dashed}.lg.good{background:#d3f0de}
 @media(max-width:560px){.row2{grid-template-columns:1fr}.scol{padding-left:24px}}
-.fnav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}.fnav a{padding:6px 12px;border-radius:16px;background:var(--card);color:var(--fg);text-decoration:none;font-size:14px}.fnav a.on{outline:2px solid #4c78c9}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}.leg .dot{margin-left:10px}.upill{display:inline-block;padding:2px 8px;border-radius:99px;color:#fff;font-size:.74rem;font-weight:700;white-space:nowrap}</style></head><body><div class="wrap"><h1>Excel: issue status</h1><div class="fnav"><a href="index.html">Overview</a><a href="excel.html" class="on">Excel</a><a href="pdf.html">PDF</a><a href="ppt.html">PowerPoint</a><a href="word.html">Word</a><a href="board.html">Board documents</a><a href="general.html">Not format-specific</a></div><div class="sub">1 open, 0 in progress, 0 verified fixed, 0 closed without a fix. Fixed by Atlas (baseline) counts as fixed: closed by the Atlas team, re-run not recorded here.</div><div class="leg"><i class="dot" style="background:#d0524a"></i>Open  <i class="dot" style="background:#d98a3d"></i>Fix in progress  <i class="dot" style="background:#3fa66b"></i>Verified fixed  <i class="dot" style="background:#8fcf9f"></i>Fixed by Atlas (baseline)  <i class="dot" style="background:#7f8c8d"></i>Closed, no fix  </div><div class="leg"><strong>Urgency:</strong> <span class="upill" style="background:#b71c1c">Extra High</span> <span class="upill" style="background:#d0524a">High</span> <span class="upill" style="background:#d98a3d">Medium</span> <span class="upill" style="background:#4c78c9">Low</span></div><table class="heat"><thead><tr><th>Status</th><th>Urgency</th><th>Issue</th><th>Found</th><th>Fixed</th></tr></thead><tbody><tr><td><i class="dot" style="background:#d0524a"></i>Open</td><td><span class="sub">–</span></td><td>Later worksheets are not indexed</td><td>2026-12-11</td><td>–</td></tr></tbody></table><footer>Public view: short titles and dates only. No file names, causes or links.</footer></div></body></html>
+.fnav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}.fnav a{padding:6px 12px;border-radius:16px;background:var(--card);color:var(--fg);text-decoration:none;font-size:14px}.fnav a.on{outline:2px solid #4c78c9}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}.leg .dot{margin-left:10px}.upill{display:inline-block;padding:2px 8px;border-radius:99px;color:#fff;font-size:.74rem;font-weight:700;white-space:nowrap}</style></head><body><div class="wrap"><h1>Excel: issue status</h1><div class="fnav"><a href="index.html">Overview</a><a href="excel.html" class="on">Excel</a><a href="pdf.html">PDF</a><a href="ppt.html">PowerPoint</a><a href="word.html">Word</a><a href="board.html">Board documents</a><a href="general.html">Not format-specific</a></div><div class="sub">1 open, 0 in progress, 0 verified fixed, 0 closed without a fix. Fixed by Atlas (baseline) counts as fixed: closed by the Atlas team, re-run not recorded here.</div><div class="leg"><i class="dot" style="background:#d0524a"></i>Open  <i class="dot" style="background:#d98a3d"></i>Fix in progress  <i class="dot" style="background:#3fa66b"></i>Verified fixed  <i class="dot" style="background:#8fcf9f"></i>Fixed by Atlas (baseline)  <i class="dot" style="background:#7f8c8d"></i>Closed, no fix  </div><div class="leg"><strong>Urgency:</strong> <span class="upill" style="background:#b71c1c">Extra High</span> <span class="upill" style="background:#d0524a">High</span> <span class="upill" style="background:#d98a3d">Medium</span> <span class="upill" style="background:#4c78c9">Low</span></div><table class="heat"><thead><tr><th>Status</th><th>Urgency</th><th>Issue</th><th>Found</th><th>Fixed</th></tr></thead><tbody><tr><td><i class="dot" style="background:#d0524a"></i>Open</td><td><span class="sub">–</span></td><td>Later worksheets are not indexed</td><td>2026-12-11</td><td>–</td></tr></tbody></table><section style="margin-top:28px">
+<h2>Proposed Excel indexing &amp; query workflow</h2>
+<div class="sub">Proposal: avoid bulk HTML row chunking for dense embeddings. Store exact rows in DuckDB/Parquet, dense-embed compact schema/summary metadata (~1–5 chunks/sheet), and route numeric questions through SQL.</div>
+<div style="background:var(--card);border:1px solid rgba(127,127,127,.25);border-radius:12px;padding:16px;margin-top:12px;overflow-x:auto">
+<svg viewBox="0 0 920 330" width="100%" height="auto" role="img" aria-label="Proposed Excel indexing and query workflow diagram" style="display:block;min-width:680px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4c78c9"/>
+    </marker>
+  </defs>
+  <!-- Indexing lane -->
+  <text x="16" y="22" font-size="11" font-weight="700" fill="#4c78c9" letter-spacing="0.06em">INDEXING PATH</text>
+  <rect x="16" y="42" width="150" height="62" rx="10" fill="rgba(76,120,201,.14)" stroke="#4c78c9" stroke-width="1.5"/>
+  <text x="91" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Excel Workbook</text>
+  <text x="91" y="86" text-anchor="middle" font-size="10.5" fill="#9aa3ad">.xlsx / .xls / .xlsm</text>
+
+  <line x1="166" y1="73" x2="206" y2="73" stroke="#4c78c9" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <rect x="210" y="34" width="185" height="78" rx="10" fill="rgba(76,120,201,.14)" stroke="#4c78c9" stroke-width="1.5"/>
+  <text x="302" y="59" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Full OOXML Parser</text>
+  <text x="302" y="76" text-anchor="middle" font-size="10" fill="#9aa3ad">values, formulas, merged cells,</text>
+  <text x="302" y="90" text-anchor="middle" font-size="10" fill="#9aa3ad">comments, charts, hidden state</text>
+
+  <!-- Branches from Parser -->
+  <path d="M 395 56 L 445 56 L 445 48 L 468 48" fill="none" stroke="#4c78c9" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 395 73 L 468 73" fill="none" stroke="#4c78c9" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 395 90 L 445 90 L 445 112 L 468 112" fill="none" stroke="#4c78c9" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="472" y="24" width="215" height="44" rx="8" fill="rgba(63,166,107,.14)" stroke="#3fa66b" stroke-width="1.5"/>
+  <text x="579" y="43" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">DuckDB / Parquet</text>
+  <text x="579" y="58" text-anchor="middle" font-size="10" fill="#9aa3ad">Exact rows, types, formulas</text>
+
+  <rect x="472" y="76" width="215" height="44" rx="8" fill="rgba(217,138,61,.14)" stroke="#d98a3d" stroke-width="1.5"/>
+  <text x="579" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Compact Metadata</text>
+  <text x="579" y="110" text-anchor="middle" font-size="10" fill="#9aa3ad">Summary, headers, comments, charts</text>
+
+  <rect x="472" y="128" width="215" height="44" rx="8" fill="rgba(127,127,127,.14)" stroke="#7f8c8d" stroke-width="1.4"/>
+  <text x="579" y="147" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Compact FTS / BM25</text>
+  <text x="579" y="162" text-anchor="middle" font-size="10" fill="#9aa3ad">Plain text, exact IDs/codes (no HTML)</text>
+
+  <line x1="687" y1="98" x2="725" y2="98" stroke="#4c78c9" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="729" y="72" width="175" height="52" rx="8" fill="rgba(217,138,61,.18)" stroke="#d98a3d" stroke-width="1.5"/>
+  <text x="816" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Dense Vector Index</text>
+  <text x="816" y="110" text-anchor="middle" font-size="10" fill="#9aa3ad">~1–5 chunks / sheet (checkpointed)</text>
+
+  <!-- Divider -->
+  <line x1="16" y1="188" x2="904" y2="188" stroke="rgba(127,127,127,.3)" stroke-dasharray="5 5"/>
+
+  <!-- Query lane -->
+  <text x="16" y="212" font-size="11" font-weight="700" fill="#4c78c9" letter-spacing="0.06em">QUERY PATH</text>
+  <rect x="16" y="232" width="150" height="56" rx="10" fill="rgba(76,120,201,.14)" stroke="#4c78c9" stroke-width="1.5"/>
+  <text x="91" y="257" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">User Question</text>
+  <text x="91" y="274" text-anchor="middle" font-size="10" fill="#9aa3ad">Exact or qualitative</text>
+
+  <line x1="166" y1="260" x2="206" y2="260" stroke="#4c78c9" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <rect x="210" y="232" width="185" height="56" rx="10" fill="rgba(76,120,201,.14)" stroke="#4c78c9" stroke-width="1.5"/>
+  <text x="302" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Hybrid Retrieval</text>
+  <text x="302" y="273" text-anchor="middle" font-size="10" fill="#9aa3ad">Dense + FTS → matched sheets</text>
+
+  <path d="M 395 250 L 468 232" fill="none" stroke="#4c78c9" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 395 270 L 468 288" fill="none" stroke="#4c78c9" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="472" y="208" width="215" height="44" rx="8" fill="rgba(63,166,107,.14)" stroke="#3fa66b" stroke-width="1.5"/>
+  <text x="579" y="227" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">SQL / DuckDB Query</text>
+  <text x="579" y="242" text-anchor="middle" font-size="10" fill="#9aa3ad">Lookups, filters, sums, counts</text>
+
+  <rect x="472" y="266" width="215" height="44" rx="8" fill="rgba(217,138,61,.14)" stroke="#d98a3d" stroke-width="1.5"/>
+  <text x="579" y="285" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Read Matched Context</text>
+  <text x="579" y="300" text-anchor="middle" font-size="10" fill="#9aa3ad">Summaries, comments, chart titles</text>
+
+  <path d="M 687 230 L 725 254" fill="none" stroke="#4c78c9" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 687 288 L 725 266" fill="none" stroke="#4c78c9" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="729" y="232" width="175" height="56" rx="10" fill="rgba(63,166,107,.18)" stroke="#3fa66b" stroke-width="1.5"/>
+  <text x="816" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Grounded Answer</text>
+  <text x="816" y="273" text-anchor="middle" font-size="10" fill="#9aa3ad">Sheet + cell range citation</text>
+</svg>
+</div>
+<div class="sub" style="margin-top:8px">Expected effect on a 1 GiB Excel corpus: ~1.09M HTML chunks (~13 hrs dense) reduced to ~40k–100k metadata chunks (~30–75 min) with exact SQL answers and no row/sheet truncation.</div>
+</section><footer>Public view: short titles and dates only. No file names, causes or links.</footer></div></body></html>
