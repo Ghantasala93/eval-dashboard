@@ -127,4 +127,12 @@ footer{margin:40px 0 20px;color:var(--mut);font-size:.8rem}
 </svg>
 </div>
 <div class="sub" style="margin-top:8px">Expected effect on a 1 GiB Excel corpus: ~1.09M HTML chunks (~13 hrs dense) reduced to ~40k–100k metadata chunks (~30–75 min) with exact SQL answers and no row/sheet truncation.</div>
+<table class="heat" style="margin-top:14px">
+<thead><tr><th>Run (stopped Dec 30)</th><th>Wall time</th><th>Est. spend</th><th>Chunks</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td>Excel 1 GiB (<code>19,222</code> files)</td><td>20.44 hrs</td><td>~$14.92</td><td>1,086,635</td><td>Stopped at 7th spot attempt (high-water mark 34.5%)</td></tr>
+<tr><td>Multimodal 9.33 GiB (<code>26,992</code> files)</td><td>19.33 hrs</td><td>~$14.11</td><td>1,821,110</td><td>Extraction done; stopped at 14.6% dense</td></tr>
+</tbody>
+</table>
+<div class="sub" style="margin-top:8px"><strong>Why it fails:</strong> (1) Bulk HTML <code>&lt;table&gt;&lt;tr&gt;&lt;td&gt;</code> rendering inflates spreadsheets into 1.09M–1.82M chunks (~280× larger than prior &lt;4k-chunk runs that finished in 6–12 min). (2) At ~1,387 chunks/min on an L4 GPU, dense encoding needs ~13–22 continuous hours. (3) GKE spot nodes preempt every ~3–5 hrs. (4) Extraction checkpoints every 10 min, but dense encoding has no mid-stage checkpoint — every preemption resets dense progress to 0. Cluster overhead (~20.66 hrs × $0.10/hr = $2.07) brings total upper-bound spend to <strong>$31.10</strong>.</div>
 </section><footer>Public view: short titles and dates only. No file names, causes or links.</footer></div></body></html>
